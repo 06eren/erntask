@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", sans-serif;
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-slate-900/50 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+  .glass-panel-dark {
+    @apply bg-black/60 backdrop-blur-xl border border-white/5 shadow-2xl;
+  }
+  
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+  .drag {
+    -webkit-app-region: drag;
+  }
+
+  /* Completely hide all scrollbars as requested */
+  .custom-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .custom-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden; /* completely prevent horizontal scroll */
+  user-select: none;
+  background-color: #050810;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   LIGHT THEME DESIGN SYSTEM OVERRIDES
+   ========================================================================== */
+
+html.light-theme {
+  --theme-bg: #f8fafc;
+  --theme-text: #334155;
+  --theme-heading: #0f172a;
+  background-color: #f1f5f9 !important;
+}
+
+html.light-theme body {
+  background-color: #f1f5f9 !important;
+  color: var(--theme-text) !important;
+}
+
+/* Layout Wrapper */
+html.light-theme .layout-wrapper {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+/* Sidebar Styling overrides */
+html.light-theme .sidebar-wrapper {
+  background: linear-gradient(to bottom, #ffffff, #f8fafc, #ffffff) !important;
+  border-right-color: #cbd5e1/40 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+}
+
+html.light-theme .sidebar-wrapper .sidebar-item {
+  color: #64748b !important;
+}
+
+html.light-theme .sidebar-wrapper .sidebar-item:hover {
+  color: #0f172a !important;
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+html.light-theme .sidebar-wrapper .sidebar-item-active {
+  color: #047857 !important;
+  background-color: rgba(16, 185, 129, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.01) !important;
+}
+
+html.light-theme .sidebar-status-box {
+  background-color: rgba(0, 0, 0, 0.02) !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+/* Kanban Columns & Headers */
+html.light-theme .kanban-column {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+}
+
+html.light-theme .kanban-column-header {
+  border-bottom-color: rgba(226, 232, 240, 0.8) !important;
+}
+
+html.light-theme .kanban-column-title {
+  color: #1e293b !important;
+}
+
+/* Task Cards & Settings Cards */
+html.light-theme .kanban-card {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02) !important;
+}
+
+html.light-theme .kanban-card:hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light-theme .kanban-card-title {
+  color: #0f172a !important;
+}
+
+html.light-theme .kanban-card-desc {
+  color: #475569 !important;
+}
+
+html.light-theme .kanban-card-divider {
+  background: linear-gradient(to right, rgba(226, 232, 240, 0.8), rgba(241, 245, 249, 0.5), transparent) !important;
+}
+
+html.light-theme .kanban-card-move-btn {
+  color: #64748b !important;
+}
+
+html.light-theme .kanban-card-move-btn:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+html.light-theme .text-white {
+  color: #0f172a !important;
+}
+
+html.light-theme .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light-theme .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.light-theme .text-slate-700 {
+  color: #94a3b8 !important;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
